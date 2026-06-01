@@ -1,0 +1,76 @@
+{% extends 'store/base.html' %}
+{% block title %}Order Confirmed - QuickCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="bg-white rounded-3 p-5 shadow-sm text-center">
+
+        <div class="mx-auto mb-4 d-flex align-items-center justify-content-center"
+             style="width:90px;height:90px;background:#f0fdf4;border-radius:50%;">
+          <i class="bi bi-check-circle-fill" style="font-size:3.2rem;color:#16a34a;"></i>
+        </div>
+
+        <h1 class="fw-800" style="font-size:1.8rem;color:var(--dark);">Order Confirmed!</h1>
+        <p class="text-muted mt-2">Thank you! We're preparing your order right now.</p>
+
+        <div class="p-3 rounded-3 my-4" style="background:var(--light-gray);">
+          <small class="text-muted text-uppercase" style="letter-spacing:0.5px;">Order Number</small>
+          <h2 class="fw-800 mt-1" style="letter-spacing:1px;color:var(--dark);">
+            QC-{{ order.id|stringformat:"05d" }}
+          </h2>
+        </div>
+
+        <!-- Tracking Steps -->
+        <div class="d-flex justify-content-between align-items-start my-4">
+          {% for step in "1234" %}
+          <div class="d-flex flex-column align-items-center flex-fill">
+            <div class="rounded-circle d-flex align-items-center justify-content-center mb-2
+                 {% if forloop.first %}border-success{% else %}border-secondary{% endif %}"
+                 style="width:46px;height:46px;border:2px solid;
+                 background:{% if forloop.first %}#f0fdf4{% else %}var(--light-gray){% endif %};">
+              {% if forloop.first %}
+              <i class="bi bi-check-circle" style="color:#16a34a;"></i>
+              {% elif forloop.counter == 2 %}
+              <i class="bi bi-box" style="color:#aaa;"></i>
+              {% elif forloop.counter == 3 %}
+              <i class="bi bi-truck" style="color:#aaa;"></i>
+              {% else %}
+              <i class="bi bi-house" style="color:#aaa;"></i>
+              {% endif %}
+            </div>
+            <small style="font-size:0.72rem;
+              color:{% if forloop.first %}#16a34a{% else %}#aaa{% endif %};
+              font-weight:{% if forloop.first %}600{% else %}400{% endif %};">
+              {% if forloop.first %}Order Placed
+              {% elif forloop.counter == 2 %}Being Packed
+              {% elif forloop.counter == 3 %}Out for Delivery
+              {% else %}Delivered{% endif %}
+            </small>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex align-items-center justify-content-center gap-2 p-3 rounded-3 mb-4"
+             style="background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);">
+          <i class="bi bi-clock" style="color:var(--gold);"></i>
+          <span style="font-size:0.95rem;">
+            Estimated delivery: <strong>15–30 minutes</strong>
+          </span>
+        </div>
+
+        <div class="d-flex gap-3">
+          <a href="{% url 'order_history' %}" class="btn btn-dark-custom flex-fill py-2">
+            Track My Order
+          </a>
+          <a href="{% url 'home' %}" class="btn btn-outline-secondary flex-fill py-2">
+            Back to Home
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

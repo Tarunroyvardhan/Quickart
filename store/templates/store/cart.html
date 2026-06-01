@@ -1,0 +1,129 @@
+{% extends 'store/base.html' %}
+{% block title %}My Cart - QuickCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <a href="{% url 'product_list' %}"
+       class="text-decoration-none d-flex align-items-center gap-1"
+       style="color:#666;font-size:0.9rem;font-weight:500;">
+      <i class="bi bi-arrow-left"></i> Continue Shopping
+    </a>
+    <h1 class="section-title mb-0">My Cart</h1>
+    <span class="text-muted" style="font-size:0.9rem;">
+      {{ cart.item_count }} item{{ cart.item_count|pluralize }}
+    </span>
+  </div>
+
+  {% if cart.items.all %}
+  <div class="row g-4">
+
+    <!-- Cart Items -->
+    <div class="col-lg-8">
+      {% for item in cart.items.all %}
+      <div class="bg-white rounded-3 p-3 shadow-sm mb-3 d-flex align-items-center gap-3">
+
+        <!-- Image -->
+        {% if item.product.image %}
+        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
+             class="cart-item-img flex-shrink-0"/>
+        {% else %}
+        <div class="cart-item-img flex-shrink-0 bg-light rounded d-flex align-items-center justify-content-center">
+          <i class="bi bi-image text-muted"></i>
+        </div>
+        {% endif %}
+
+        <!-- Details -->
+        <div class="flex-grow-1">
+          <small class="text-muted text-uppercase" style="font-size:0.7rem;">
+            {{ item.product.category.name }}
+          </small>
+          <h6 class="mb-1 fw-600">{{ item.product.name }}</h6>
+          <small class="text-muted">${{ item.product.price }} each</small>
+        </div>
+
+        <!-- Quantity -->
+        <form method="POST" action="{% url 'update_cart' item.pk %}"
+              class="d-flex align-items-center gap-2">
+          {% csrf_token %}
+          <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}"
+                  class="btn btn-outline-secondary qty-btn">
+            <i class="bi bi-dash"></i>
+          </button>
+          <span class="fw-700 px-2">{{ item.quantity }}</span>
+          <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}"
+                  class="btn btn-outline-secondary qty-btn">
+            <i class="bi bi-plus"></i>
+          </button>
+        </form>
+
+        <!-- Subtotal -->
+        <div class="text-end flex-shrink-0" style="min-width:80px;">
+          <div class="fw-700" style="font-size:1.05rem;">${{ item.subtotal }}</div>
+          <a href="{% url 'remove_from_cart' item.pk %}"
+             class="text-danger text-decoration-none" style="font-size:0.85rem;">
+            <i class="bi bi-trash"></i> Remove
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Summary -->
+    <div class="col-lg-4">
+      <div class="bg-white rounded-3 p-4 shadow-sm" style="position:sticky;top:80px;">
+        <h5 class="fw-700 mb-4">Order Summary</h5>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Subtotal</span>
+          <span>${{ cart.total }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Delivery Fee</span>
+          {% if cart.total >= 30 %}
+          <span style="color:#16a34a;font-weight:600;">FREE</span>
+          {% else %}
+          <span>$2.99</span>
+          {% endif %}
+        </div>
+        {% if cart.total < 30 %}
+        <small style="color:var(--gold);">
+          Add ${{ 30|floatformat:2 }} more for free delivery
+        </small>
+        {% endif %}
+        <hr/>
+        <div class="d-flex justify-content-between fw-700 mb-4"
+             style="font-size:1.1rem;color:var(--dark);">
+          <span>Total</span>
+          {% if cart.total >= 30 %}
+          <span>${{ cart.total }}</span>
+          {% else %}
+          <span>${{ cart.total|floatformat:2 }}</span>
+          {% endif %}
+        </div>
+
+        <a href="{% url 'checkout' %}" class="btn btn-dark-custom w-100 py-2 fw-700">
+          Proceed to Checkout
+        </a>
+        <p class="text-center mt-3 mb-0" style="font-size:0.83rem;color:#999;">
+          ⚡ Estimated delivery: <strong>15–30 minutes</strong>
+        </p>
+      </div>
+    </div>
+
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <i class="bi bi-cart-x" style="font-size:5rem;color:#ccc;"></i>
+    <h3 class="mt-4 text-muted">Your cart is empty</h3>
+    <p class="text-muted">Add some products to get started.</p>
+    <a href="{% url 'product_list' %}" class="btn btn-dark-custom mt-2">
+      Start Shopping
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

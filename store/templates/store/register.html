@@ -1,0 +1,48 @@
+{% extends 'store/base.html' %}
+{% block title %}Register - QuickCart{% endblock %}
+
+{% block content %}
+<div class="auth-page py-5">
+  <div class="auth-card" style="max-width:520px;">
+
+    <div class="text-center mb-4">
+      <a href="{% url 'home' %}" class="auth-logo text-decoration-none">
+        Quick<span>Cart</span>
+      </a>
+      <h2 class="mt-2 fw-700" style="font-size:1.5rem;">Create your account</h2>
+      <p class="text-muted">Join QuickCart and get essentials in minutes</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label fw-600" style="font-size:0.88rem;">
+          {{ field.label }}
+          {% if field.field.required %}
+          <span class="text-danger">*</span>
+          {% endif %}
+        </label>
+        {{ field }}
+        {% if field.help_text %}
+        <small class="text-muted">{{ field.help_text }}</small>
+        {% endif %}
+        {% if field.errors %}
+        <div class="text-danger" style="font-size:0.8rem;">{{ field.errors.0 }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-dark-custom w-100 py-2 fw-700 mt-2">
+        Create Account
+      </button>
+    </form>
+
+    <p class="text-center mt-4 mb-0" style="font-size:0.9rem; color:#666;">
+      Already have an account?
+      <a href="{% url 'login' %}" style="color:var(--mid); font-weight:700;">Sign in</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

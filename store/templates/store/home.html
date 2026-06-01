@@ -1,0 +1,160 @@
+{% extends 'store/base.html' %}
+{% block title %}QuickCart - Fast Delivery{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero text-center">
+  <div class="container">
+    <span class="hero-tag">⚡ 15–30 Minute Delivery</span>
+    <h1 class="mt-3 fw-800" style="font-size:3rem; font-weight:800; color:#fff; line-height:1.2;">
+      Groceries at your door,<br>
+      <span style="color:var(--gold)">faster than ever.</span>
+    </h1>
+    <p class="mt-3" style="color:rgba(255,255,255,0.7); font-size:1.1rem; max-width:500px; margin:0 auto;">
+      Fresh produce, dairy, snacks and daily essentials — delivered in minutes.
+    </p>
+    <form class="d-flex mt-4 mx-auto" style="max-width:520px"
+          method="GET" action="{% url 'product_list' %}">
+      <input class="form-control hero-input" type="text"
+             name="query" placeholder="Search for milk, bread, eggs..."/>
+      <button class="hero-btn px-4" type="submit">
+        <i class="bi bi-search me-1"></i> Search
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="section-title mb-0">Shop by Category</h2>
+      <a href="{% url 'product_list' %}" style="color:var(--mid); font-weight:600;">
+        View All →
+      </a>
+    </div>
+    <div class="row row-cols-2 row-cols-sm-4 row-cols-lg-8 g-3">
+      {% for category in categories %}
+      <div class="col">
+        <a href="{% url 'product_list' %}?category={{ category.slug }}"
+           class="category-card d-block">
+          <span class="category-icon">{{ category.icon }}</span>
+          <small class="fw-600" style="font-size:0.78rem; font-weight:600;">
+            {{ category.name }}
+          </small>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5" style="background:var(--light-gray)">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="section-title mb-0">Featured Products</h2>
+      <a href="{% url 'product_list' %}" style="color:var(--mid); font-weight:600;">
+        See All →
+      </a>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
+      {% for product in featured %}
+      <div class="col">
+        <div class="card product-card shadow-sm h-100">
+          <a href="{% url 'product_detail' product.pk %}">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}"/>
+            {% else %}
+            <div style="height:180px; background:#f0f0ed; display:flex; align-items:center; justify-content:center;">
+              <i class="bi bi-image text-muted fs-1"></i>
+            </div>
+            {% endif %}
+          </a>
+          <div class="card-body d-flex flex-column">
+            <small class="text-muted text-uppercase" style="font-size:0.72rem; letter-spacing:0.5px;">
+              {{ product.category.name }}
+            </small>
+            <a href="{% url 'product_detail' product.pk %}" class="text-decoration-none">
+              <h6 class="card-title mt-1 mb-1" style="color:var(--dark); font-weight:600;">
+                {{ product.name }}
+              </h6>
+            </a>
+            <div class="d-flex align-items-center gap-1 mb-2">
+              <i class="bi bi-star-fill" style="color:var(--gold); font-size:0.8rem;"></i>
+              <small class="fw-600">{{ product.average_rating }}</small>
+              <small class="text-muted">({{ product.reviews.count }})</small>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+              <span style="font-size:1.1rem; font-weight:700; color:var(--dark)">
+                ${{ product.price }}
+              </span>
+              {% if product.stock > 0 %}
+              <a href="{% url 'add_to_cart' product.pk %}"
+                 class="btn btn-dark-custom btn-sm d-flex align-items-center gap-1">
+                <i class="bi bi-cart-plus"></i> Add
+              </a>
+              {% else %}
+              <button class="btn btn-secondary btn-sm" disabled>Out of Stock</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">No products yet. Add some from the admin panel.</p>
+        <a href="/admin" class="btn btn-dark-custom">Go to Admin</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Why QuickCart -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Why QuickCart?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="text-center p-4 bg-white rounded-3 shadow-sm h-100">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+               style="width:70px;height:70px;background:rgba(200,169,110,0.12);border-radius:50%">
+            <i class="bi bi-lightning-charge fs-2" style="color:var(--gold)"></i>
+          </div>
+          <h5 class="fw-700">15–30 Min Delivery</h5>
+          <p class="text-muted" style="font-size:0.9rem;">
+            We partner with local stores to get your essentials delivered faster than anyone else.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-center p-4 bg-white rounded-3 shadow-sm h-100">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+               style="width:70px;height:70px;background:rgba(200,169,110,0.12);border-radius:50%">
+            <i class="bi bi-shield-check fs-2" style="color:var(--gold)"></i>
+          </div>
+          <h5 class="fw-700">Fresh & Quality Guaranteed</h5>
+          <p class="text-muted" style="font-size:0.9rem;">
+            Every product is quality-checked before dispatch. Not satisfied? Full refund guaranteed.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="text-center p-4 bg-white rounded-3 shadow-sm h-100">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+               style="width:70px;height:70px;background:rgba(200,169,110,0.12);border-radius:50%">
+            <i class="bi bi-truck fs-2" style="color:var(--gold)"></i>
+          </div>
+          <h5 class="fw-700">Live Order Tracking</h5>
+          <p class="text-muted" style="font-size:0.9rem;">
+            Track your order in real time from store to doorstep — every step of the way.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

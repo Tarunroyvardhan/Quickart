@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %}
+{% block title %}About Us - QuickCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 text-center">
+      <h1 class="fw-800 mb-3" style="color:var(--dark);">About QuickCart</h1>
+      <p class="text-muted" style="font-size:1.1rem;line-height:1.8;">
+        QuickCart is a fast-delivery e-commerce platform built to solve a simple problem —
+        getting daily essentials to busy people in 15 to 30 minutes.
+      </p>
+    </div>
+  </div>
+  <div class="row g-4 mt-4">
+    <div class="col-md-4 text-center">
+      <i class="bi bi-people fs-1" style="color:var(--gold);"></i>
+      <h5 class="fw-700 mt-3">Our Team</h5>
+      <p class="text-muted">Built by 5 students at the University of Windsor as part of COMP-8347.</p>
+    </div>
+    <div class="col-md-4 text-center">
+      <i class="bi bi-lightning-charge fs-1" style="color:var(--gold);"></i>
+      <h5 class="fw-700 mt-3">Our Mission</h5>
+      <p class="text-muted">Make quick commerce accessible to everyone — students, professionals, and families.</p>
+    </div>
+    <div class="col-md-4 text-center">
+      <i class="bi bi-code-slash fs-1" style="color:var(--gold);"></i>
+      <h5 class="fw-700 mt-3">Our Stack</h5>
+      <p class="text-muted">Built with Python, Django, Bootstrap 5, and SQLite. 100% server-side rendered.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} - QuickCart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+  <!-- Breadcrumb -->
+  <nav class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Products</a></li>
+      <li class="breadcrumb-item active">{{ product.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-5">
+
+    <!-- Image -->
+    <div class="col-md-5">
+      <div class="bg-white rounded-3 p-3 shadow-sm">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}"
+             class="img-fluid rounded-3" style="width:100%;max-height:400px;object-fit:cover;"/>
+        {% else %}
+        <div class="d-flex align-items-center justify-content-center rounded-3"
+             style="height:350px;background:#f0f0ed;">
+          <i class="bi bi-image text-muted" style="font-size:4rem;"></i>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Details -->
+    <div class="col-md-7">
+      <small class="text-uppercase text-muted" style="letter-spacing:0.5px;">
+        {{ product.category.name }}
+      </small>
+      <h1 class="mt-1 fw-700" style="font-size:1.8rem; color:var(--dark);">
+        {{ product.name }}
+      </h1>
+
+      <!-- Rating -->
+      <div class="d-flex align-items-center gap-2 my-2">
+        {% for i in "12345" %}
+        <i class="bi bi-star-fill"
+           style="color:{% if forloop.counter <= product.average_rating %}var(--gold){% else %}#ddd{% endif %};font-size:1rem;"></i>
+        {% endfor %}
+        <span class="fw-600">{{ product.average_rating }}</span>
+        <span class="text-muted">({{ reviews.count }} reviews)</span>
+      </div>
+
+      <h2 class="my-3" style="font-size:2rem; font-weight:800; color:var(--dark);">
+        ${{ product.price }}
+      </h2>
+
+      <p class="text-muted" style="line-height:1.7;">{{ product.description }}</p>
+
+      <!-- Stock -->
+      {% if product.stock > 0 %}
+      <span class="badge" style="background:#d1fae5;color:#065f46;font-size:0.85rem;">
+        ✓ In Stock ({{ product.stock }} available)
+      </span>
+      {% else %}
+      <span class="badge bg-danger">Out of Stock</span>
+      {% endif %}
+
+      <!-- Delivery info -->
+      <div class="d-flex align-items-center gap-2 mt-3 p-3 rounded-3"
+           style="background:rgba(200,169,110,0.1);border:1px solid rgba(200,169,110,0.2);">
+        <i class="bi bi-lightning-charge" style="color:var(--gold);"></i>
+        <span style="font-size:0.9rem;">
+          Estimated delivery: <strong>15–30 minutes</strong>
+        </span>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex gap-3 mt-4">
+        {% if product.stock > 0 %}
+        <a href="{% url 'add_to_cart' product.pk %}"
+           class="btn btn-dark-custom px-4 py-2 d-flex align-items-center gap-2">
+          <i class="bi bi-cart-plus"></i> Add to Cart
+        </a>
+        {% endif %}
+        <a href="{% url 'toggle_wishlist' product.pk %}"
+           class="btn btn-outline-secondary px-4 py-2 d-flex align-items-center gap-2">
+          <i class="bi bi-heart{% if in_wishlist %}-fill text-danger{% endif %}"></i>
+          {% if in_wishlist %}Wishlisted{% else %}Add to Wishlist{% endif %}
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="row mt-5">
+    <div class="col-lg-8">
+      <h3 class="section-title mb-4">Customer Reviews</h3>
+
+      {% if user.is_authenticated %}
+      <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+        <h5 class="fw-700 mb-3">Write a Review</h5>
+        <form method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-600" style="font-size:0.88rem;">Rating</label>
+            {{ form.rating }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-600" style="font-size:0.88rem;">Comment</label>
+            {{ form.comment }}
+          </div>
+          <button type="submit" class="btn btn-dark-custom">Submit Review</button>
+        </form>
+      </div>
+      {% else %}
+      <div class="alert alert-light border mb-4">
+        <a href="{% url 'login' %}" style="color:var(--mid);font-weight:600;">Login</a>
+        to write a review.
+      </div>
+      {% endif %}
+
+      {% for review in reviews %}
+      <div class="bg-white rounded-3 p-4 shadow-sm mb-3">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <span class="fw-700">{{ review.user.username }}</span>
+            <div class="mt-1">
+              {% for i in "12345" %}
+              <i class="bi bi-star-fill"
+                 style="color:{% if forloop.counter <= review.rating %}var(--gold){% else %}#ddd{% endif %};font-size:0.85rem;"></i>
+              {% endfor %}
+            </div>
+          </div>
+          <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+        </div>
+        <p class="mt-2 mb-0 text-muted">{{ review.comment }}</p>
+      </div>
+      {% empty %}
+      <p class="text-muted">No reviews yet. Be the first to review this product!</p>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}
