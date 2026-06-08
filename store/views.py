@@ -3,6 +3,7 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Q
+from django.views.generic import ListView, DetailView
 from .models import (
     Product, Category, Store, Cart, CartItem,
     Order, OrderItem, Wishlist, ProductReview
@@ -13,6 +14,76 @@ from .forms import (
     SearchForm, ContactForm
 )
 
+# ─────────────────────────────────────────────
+# CLASS-BASED VIEWS
+# ─────────────────────────────────────────────
+
+class ProductListView(ListView):
+    model               = Product
+    template_name       = 'store/product_list.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        queryset = Product.objects.all()
+        query    = self.request.GET.get('query', '')
+        category = self.request.GET.get('category', '')
+
+        if query:
+            queryset = queryset.filter(
+                Q(name__icontains=query) |
+                Q(description__icontains=query) |
+                Q(category__name__icontains=query)
+            )
+            # Save to session search history
+            history = self.request.session.get('search_history', [])
+            if query not in history:
+                history.insert(0, query)
+                self.request.session['search_history'] = history[:10]
+
+        if category:
+            queryset = queryset.filter(category__slug=category)
+
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context             = super().get_context_data(**kwargs)
+        context['categories']        = Category.objects.all()
+        context['query']             = self.request.GET.get('query', '')
+        context['selected_category'] = self.request.GET.get('category', '')
+        context['cart']              = get_or_create_cart(self.request)
+        return context
+
+
+class ProductDetailView(DetailView):
+    model               = Product
+    template_name       = 'store/product_detail.html'
+    context_object_name = 'product'
+
+    def get_context_data(self, **kwargs):
+        context               = super().get_context_data(**kwargs)
+        product               = self.get_object()
+        context['reviews']    = product.reviews.all().order_by('-created_at')
+        context['form']       = ReviewForm()
+        context['cart']       = get_or_create_cart(self.request)
+        context['in_wishlist'] = False
+        if self.request.user.is_authenticated:
+            context['in_wishlist'] = Wishlist.objects.filter(
+                user=self.request.user, product=product
+            ).exists()
+        return context
+
+    def post(self, request, *args, **kwargs):
+        product = self.get_object()
+        if not request.user.is_authenticated:
+            return redirect('login')
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            review         = form.save(commit=False)
+            review.user    = request.user
+            review.product = product
+            review.save()
+            messages.success(request, 'Review submitted!')
+        return redirect('product_detail', pk=product.pk)
 
 # ─────────────────────────────────────────────
 # HELPERS
@@ -55,72 +126,6 @@ def home(request):
 # ─────────────────────────────────────────────
 # PRODUCTS
 # ─────────────────────────────────────────────
-
-def product_list(request):
-    categories = Category.objects.all()
-    products   = Product.objects.all()
-    form       = SearchForm(request.GET or None, categories=categories)
-
-    query    = request.GET.get('query', '')
-    category = request.GET.get('category', '')
-
-    if query:
-        products = products.filter(
-            Q(name__icontains=query) |
-            Q(description__icontains=query) |
-            Q(category__name__icontains=query)
-        )
-        # Save search to session history
-        history = request.session.get('search_history', [])
-        if query not in history:
-            history.insert(0, query)
-            request.session['search_history'] = history[:10]
-
-    if category:
-        products = products.filter(category__slug=category)
-
-    cart = get_or_create_cart(request)
-
-    return render(request, 'store/product_list.html', {
-        'products':   products,
-        'categories': categories,
-        'form':       form,
-        'query':      query,
-        'selected_category': category,
-        'cart':       cart,
-    })
-
-
-def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
-    reviews = product.reviews.all().order_by('-created_at')
-    form    = ReviewForm()
-    cart    = get_or_create_cart(request)
-
-    in_wishlist = False
-    if request.user.is_authenticated:
-        in_wishlist = Wishlist.objects.filter(
-            user=request.user, product=product
-        ).exists()
-
-    if request.method == 'POST' and request.user.is_authenticated:
-        form = ReviewForm(request.POST)
-        if form.is_valid():
-            review = form.save(commit=False)
-            review.user    = request.user
-            review.product = product
-            review.save()
-            messages.success(request, 'Review submitted!')
-            return redirect('product_detail', pk=pk)
-
-    return render(request, 'store/product_detail.html', {
-        'product':     product,
-        'reviews':     reviews,
-        'form':        form,
-        'in_wishlist': in_wishlist,
-        'cart':        cart,
-    })
-
 
 # ─────────────────────────────────────────────
 # AUTH

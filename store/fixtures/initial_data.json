@@ -1,0 +1,260 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Fruits & Vegetables",
+      "slug": "fruits-vegetables",
+      "icon": "🥦"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Dairy & Eggs",
+      "slug": "dairy-eggs",
+      "icon": "🥛"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "Bakery",
+      "slug": "bakery",
+      "icon": "🍞"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 4,
+    "fields": {
+      "name": "Beverages",
+      "slug": "beverages",
+      "icon": "🧃"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 5,
+    "fields": {
+      "name": "Snacks",
+      "slug": "snacks",
+      "icon": "🍿"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 6,
+    "fields": {
+      "name": "Household",
+      "slug": "household",
+      "icon": "🧹"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 7,
+    "fields": {
+      "name": "Personal Care",
+      "slug": "personal-care",
+      "icon": "🧴"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 8,
+    "fields": {
+      "name": "Meat & Seafood",
+      "slug": "meat-seafood",
+      "icon": "🥩"
+    }
+  },
+  {
+    "model": "store.store",
+    "pk": 1,
+    "fields": {
+      "name": "QuickMart Windsor",
+      "location": "Windsor, Ontario, Canada",
+      "delivery_time": "15-30 min"
+    }
+  },
+  {
+    "model": "store.store",
+    "pk": 2,
+    "fields": {
+      "name": "FreshStop Downtown",
+      "location": "Downtown Windsor, Ontario",
+      "delivery_time": "20-35 min"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "name": "Fresh Whole Milk 1L",
+      "description": "Farm fresh whole milk, pasteurized and homogenized. Rich in calcium and protein. Perfect for your daily needs.",
+      "price": "2.49",
+      "image": "products/milk.jpg",
+      "stock": 50,
+      "category": 2,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "name": "Organic Bananas (6 pack)",
+      "description": "Naturally ripened organic bananas. A great source of potassium and natural energy. Grown without pesticides.",
+      "price": "1.99",
+      "image": "products/bananas.jpg",
+      "stock": 30,
+      "category": 1,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "name": "Sourdough Bread Loaf",
+      "description": "Freshly baked sourdough bread with a crispy crust and soft interior. Made with natural fermentation for great flavour.",
+      "price": "3.99",
+      "image": "products/bread.jpg",
+      "stock": 15,
+      "category": 3,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "name": "Free Range Eggs (12)",
+      "description": "A dozen free range eggs from cage-free hens. High in protein and omega-3. Perfect for breakfast or baking.",
+      "price": "4.99",
+      "image": "products/eggs.jpg",
+      "stock": 20,
+      "category": 2,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "name": "Orange Juice 1.5L",
+      "description": "100% pure squeezed orange juice with no added sugar or preservatives. Packed with Vitamin C.",
+      "price": "4.49",
+      "image": "products/orange_juice.jpg",
+      "stock": 40,
+      "category": 4,
+      "store": 2,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "name": "Greek Yogurt 500g",
+      "description": "Thick and creamy Greek yogurt, high in protein. Great as a snack or breakfast with fruits and honey.",
+      "price": "3.29",
+      "image": "products/yogurt.jpg",
+      "stock": 25,
+      "category": 2,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "name": "Pringles Original 200g",
+      "description": "The original Pringles crisps in their iconic can. Light, crispy and perfectly seasoned for snacking.",
+      "price": "2.99",
+      "image": "products/pringles.jpg",
+      "stock": 60,
+      "category": 5,
+      "store": 2,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 8,
+    "fields": {
+      "name": "Mixed Salad Leaves 200g",
+      "description": "A fresh blend of mixed salad greens including rocket, spinach and lettuce. Washed and ready to eat.",
+      "price": "2.79",
+      "image": "products/salad.jpg",
+      "stock": 0,
+      "category": 1,
+      "store": 2,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 9,
+    "fields": {
+      "name": "Cheddar Cheese Block 400g",
+      "description": "Mature cheddar cheese block with a sharp, rich flavour. Great for cooking, sandwiches or snacking.",
+      "price": "5.49",
+      "image": "products/cheese.jpg",
+      "stock": 18,
+      "category": 2,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 10,
+    "fields": {
+      "name": "Sparkling Water 1L",
+      "description": "Refreshing naturally sparkling mineral water with zero calories. Perfect hydration any time of day.",
+      "price": "1.49",
+      "image": "products/water.jpg",
+      "stock": 80,
+      "category": 4,
+      "store": 2,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 11,
+    "fields": {
+      "name": "Chicken Breast 500g",
+      "description": "Fresh boneless skinless chicken breast. High in protein, low in fat. Ideal for grilling, baking or stir fry.",
+      "price": "6.99",
+      "image": "products/chicken.jpg",
+      "stock": 22,
+      "category": 8,
+      "store": 1,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 12,
+    "fields": {
+      "name": "Hand Wash 250ml",
+      "description": "Antibacterial moisturising hand wash with aloe vera. Kills 99.9% of germs while keeping hands soft.",
+      "price": "2.19",
+      "image": "products/handwash.jpg",
+      "stock": 45,
+      "category": 7,
+      "store": 2,
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  }
+]
