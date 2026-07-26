@@ -318,6 +318,19 @@ def checkout(request):
         'cart': cart,
     })
 
+@login_required
+def card_details(request):
+    if request.method == 'POST':
+        card_number = request.POST.get('card_number')
+        expiry = request.POST.get('expiry')
+        cvv = request.POST.get('cvv')
+
+        # For now just redirect to confirmation
+        return redirect('order_confirmation', order_id=1)
+
+    return render(request, 'store/card_details.html')
+
+
 
 @login_required
 def order_confirmation(request, order_id):

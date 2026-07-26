@@ -58,6 +58,8 @@ urlpatterns = [
     path('checkout/', views.checkout, name='checkout'),
     path('order-confirmation/<int:order_id>/', views.order_confirmation, name='order_confirmation'),
     path('orders/', views.order_history, name='order_history'),
+    path('card-details/', views.card_details, name='card_details'),
+
 
     # Wishlist
     path('wishlist/', views.wishlist, name='wishlist'),

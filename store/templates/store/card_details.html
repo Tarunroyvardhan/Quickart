@@ -1,0 +1,21 @@
+<div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+  <h5 class="fw-700 mb-4 d-flex align-items-center gap-2">
+    <i style="color:var(--gold);" class="bi bi-credit-card"></i>
+    Payment Method
+  </h5>
+
+  <!-- Credit / Debit Card -->
+  <div class="form-check d-flex align-items-center gap-2 p-3 rounded-3 border flex-grow-1"
+       onclick="window.location.href='{% url 'card_details' %}'"
+       style="cursor:pointer;">
+      <input type="radio" name="payment_method" value="card">
+      <label class="form-check-label fw-600">Credit / Debit Card</label>
+  </div>
+
+  <!-- Cash on Delivery -->
+  <div class="form-check d-flex align-items-center gap-2 p-3 rounded-3 border flex-grow-1 mt-3"
+       style="cursor:pointer;">
+      <input type="radio" name="payment_method" value="cod">
+      <label class="form-check-label fw-600">Cash on Delivery</label>
+  </div>
+</div>

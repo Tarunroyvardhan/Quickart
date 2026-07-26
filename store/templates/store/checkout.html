@@ -1,12 +1,12 @@
 {% extends 'store/base.html' %}
+{% load static %}
 {% block title %}Checkout - QuickCart{% endblock %}
 
 {% block content %}
 <div class="container py-5">
 
   <div class="d-flex align-items-center gap-3 mb-4">
-    <a href="{% url 'cart' %}"
-       class="text-decoration-none d-flex align-items-center gap-1"
+    <a href="{% url 'cart' %}" class="text-decoration-none d-flex align-items-center gap-1"
        style="color:#666;font-size:0.9rem;font-weight:500;">
       <i class="bi bi-arrow-left"></i> Back to Cart
     </a>
@@ -15,84 +15,98 @@
 
   <div class="row g-4">
 
-    <!-- Form -->
     <div class="col-lg-7">
       <form method="POST" enctype="multipart/form-data">
         {% csrf_token %}
 
         <!-- Delivery Address -->
         <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
-          <h5 class="fw-700 mb-4 d-flex align-items-center gap-2">
-            <i style="color:var(--gold);" class="bi bi-geo-alt"></i>
-            Delivery Address
-          </h5>
+          <h5 class="fw-700 mb-4">Delivery Address</h5>
           <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label fw-600" style="font-size:0.88rem;">Full Name</label>
-              {{ form.full_name }}
-              {% if form.full_name.errors %}
-              <div class="text-danger" style="font-size:0.8rem;">{{ form.full_name.errors.0 }}</div>
-              {% endif %}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-600" style="font-size:0.88rem;">Phone Number</label>
-              {{ form.phone }}
-              {% if form.phone.errors %}
-              <div class="text-danger" style="font-size:0.8rem;">{{ form.phone.errors.0 }}</div>
-              {% endif %}
-            </div>
-            <div class="col-12">
-              <label class="form-label fw-600" style="font-size:0.88rem;">Street Address</label>
-              {{ form.address }}
-              {% if form.address.errors %}
-              <div class="text-danger" style="font-size:0.8rem;">{{ form.address.errors.0 }}</div>
-              {% endif %}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-600" style="font-size:0.88rem;">City</label>
-              {{ form.city }}
-              {% if form.city.errors %}
-              <div class="text-danger" style="font-size:0.8rem;">{{ form.city.errors.0 }}</div>
-              {% endif %}
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-600" style="font-size:0.88rem;">Postal Code</label>
-              {{ form.postal_code }}
-              {% if form.postal_code.errors %}
-              <div class="text-danger" style="font-size:0.8rem;">{{ form.postal_code.errors.0 }}</div>
-              {% endif %}
-            </div>
-            <div class="col-12">
-              <label class="form-label fw-600" style="font-size:0.88rem;">
-                Address Proof
-                <span class="text-muted fw-400">(optional)</span>
-              </label>
-              {{ form.address_proof }}
-            </div>
+            <div class="col-md-6">{{ form.full_name }}</div>
+            <div class="col-md-6">{{ form.phone }}</div>
+            <div class="col-12">{{ form.address }}</div>
+            <div class="col-md-6">{{ form.city }}</div>
+            <div class="col-md-6">{{ form.postal_code }}</div>
+            <div class="col-12">{{ form.address_proof }}</div>
           </div>
         </div>
 
         <!-- Payment -->
         <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
-          <h5 class="fw-700 mb-4 d-flex align-items-center gap-2">
-            <i style="color:var(--gold);" class="bi bi-credit-card"></i>
-            Payment Method
-          </h5>
+          <h5 class="fw-700 mb-4">Payment Method</h5>
           <div class="d-flex gap-3">
             {% for radio in form.payment_method %}
-            <div class="form-check d-flex align-items-center gap-2 p-3 rounded-3 border flex-grow-1"
-                 style="cursor:pointer;">
-              {{ radio.tag }}
-              <label class="form-check-label fw-600" style="cursor:pointer;">
-                {{ radio.choice_label }}
-              </label>
+            <div class="form-check p-3 border rounded-3 flex-grow-1">
+              {{ radio.tag }} {{ radio.choice_label }}
             </div>
             {% endfor %}
           </div>
         </div>
 
-        <button type="submit" class="btn btn-dark-custom w-100 py-3 fw-700"
-                style="font-size:1.05rem;">
+        <!-- Card Details -->
+        <div id="card-details" style="display:none;" class="bg-white rounded-3 p-4 shadow-sm mb-4">
+          <h5 class="fw-700 mb-4">Card Details</h5>
+
+          <!-- Card Number -->
+          <label class="form-label fw-600">Card Number</label>
+          <div class="position-relative mb-3">
+            <input type="text" id="card_number" name="card_number"
+                   class="form-control" maxlength="16" inputmode="numeric"
+                   placeholder="Enter 16-digit card number">
+            <img id="brand-img" src="" alt="brand"
+                 style="position:absolute;right:12px;top:50%;transform:translateY(-50%);
+                        height:26px;display:none;">
+          </div>
+
+          <!-- Expiry Dropdowns -->
+          <label class="form-label fw-600">Expiry Date</label>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <select id="exp_month" class="form-select">
+                <option value="">MM</option>
+                <option value="01">01</option>
+                <option value="02">02</option>
+                <option value="03">03</option>
+                <option value="04">04</option>
+                <option value="05">05</option>
+                <option value="06">06</option>
+                <option value="07">07</option>
+                <option value="08">08</option>
+                <option value="09">09</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+
+            <div class="col-6">
+              <select id="exp_year" class="form-select">
+                <option value="">YY</option>
+                <option value="26">26</option>
+                <option value="27">27</option>
+                <option value="28">28</option>
+                <option value="29">29</option>
+                <option value="30">30</option>
+                <option value="31">31</option>
+                <option value="32">32</option>
+                <option value="33">33</option>
+                <option value="34">34</option>
+                <option value="35">35</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="expiry-error" class="text-danger" style="display:none;font-size:0.8rem;"></div>
+
+          <!-- CVV -->
+          <label class="form-label fw-600">CVV</label>
+          <input type="text" id="cvv" name="cvv"
+                 class="form-control mb-3" maxlength="4" inputmode="numeric"
+                 placeholder="3 or 4 digits">
+        </div>
+
+        <button type="submit" class="btn btn-dark-custom w-100 py-3 fw-700">
           Place Order
         </button>
 
@@ -103,41 +117,124 @@
     <div class="col-lg-5">
       <div class="bg-white rounded-3 p-4 shadow-sm" style="position:sticky;top:80px;">
         <h5 class="fw-700 mb-4">Order Summary</h5>
-
         {% for item in cart.items.all %}
         <div class="d-flex align-items-center gap-3 mb-3">
           {% if item.product.image %}
-          <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"
-               style="width:50px;height:50px;object-fit:cover;border-radius:8px;flex-shrink:0;"/>
+          <img src="{{ item.product.image.url }}" style="width:50px;height:50px;border-radius:8px;">
           {% endif %}
-          <div class="flex-grow-1">
-            <p class="mb-0 fw-600" style="font-size:0.88rem;">{{ item.product.name }}</p>
-            <small class="text-muted">Qty: {{ item.quantity }}</small>
-          </div>
+          <div class="flex-grow-1">{{ item.product.name }}<br><small>Qty: {{ item.quantity }}</small></div>
           <span class="fw-700">${{ item.subtotal }}</span>
         </div>
         {% endfor %}
-
-        <hr/>
-        <div class="d-flex justify-content-between mb-2">
-          <span class="text-muted">Subtotal</span>
-          <span>${{ cart.total }}</span>
-        </div>
-        <div class="d-flex justify-content-between mb-2">
-          <span class="text-muted">Delivery</span>
-          <span style="color:#16a34a;font-weight:600;">FREE</span>
-        </div>
-        <hr/>
-        <div class="d-flex justify-content-between fw-700" style="font-size:1.1rem;color:var(--dark);">
-          <span>Total</span>
-          <span>${{ cart.total }}</span>
-        </div>
-        <p class="text-center mt-3 mb-0" style="font-size:0.83rem;color:#999;">
-          ⚡ Estimated delivery: <strong>15–30 minutes</strong>
-        </p>
       </div>
     </div>
 
   </div>
 </div>
+
+<!-- JS -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const cardDetails = document.getElementById('card-details');
+    const cardNumber = document.getElementById('card_number');
+    const brandImg = document.getElementById('brand-img');
+    const cvv = document.getElementById('cvv');
+
+    const expMonth = document.getElementById('exp_month');
+    const expYear = document.getElementById('exp_year');
+    const expiryError = document.getElementById('expiry-error');
+
+    // Show card section only when "card" selected
+    document.querySelectorAll('input[name="payment_method"]').forEach(r => {
+        r.addEventListener('change', () => {
+            cardDetails.style.display = r.value === 'card' ? 'block' : 'none';
+        });
+    });
+
+    // Detect card brand
+    function detectCardBrand(num) {
+        if (num.startsWith('4')) return 'visa';
+        const firstTwo = parseInt(num.slice(0, 2));
+        const firstFour = parseInt(num.slice(0, 4));
+        if ((firstTwo >= 51 && firstTwo <= 55) ||
+            (firstFour >= 2221 && firstFour <= 2720)) return 'mastercard';
+        if (num.startsWith('34') || num.startsWith('37')) return 'amex';
+        return null;
+    }
+
+    // Update logo + CVV length
+    function updateCardBrand(num) {
+        const brand = detectCardBrand(num);
+
+        if (!brand) {
+            brandImg.style.display = "none";
+            brandImg.src = "";
+            cvv.maxLength = 4;
+            return;
+        }
+
+        brandImg.style.display = "block";
+
+        if (brand === 'visa') {
+            brandImg.src = "https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_2021.svg";
+            cvv.maxLength = 3;
+        } else if (brand === 'mastercard') {
+            brandImg.src = "https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg";
+            cvv.maxLength = 3;
+        } else if (brand === 'amex') {
+            brandImg.src = "https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo_%282018%29.svg";
+            cvv.maxLength = 4;
+        }
+    }
+
+    // Limit card number to 16 digits
+    cardNumber.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '').slice(0, 16);
+        updateCardBrand(this.value);
+    });
+
+    // Expiry validation using dropdowns
+    function validateExpiry() {
+        const month = parseInt(expMonth.value);
+        const year = parseInt(expYear.value);
+
+        const today = new Date();
+        const currentMonth = today.getMonth() + 1;
+        const currentYear = today.getFullYear() % 100;
+
+        expiryError.style.display = "none";
+
+        if (!month || !year) {
+            expiryError.innerText = "Select month and year";
+            expiryError.style.display = "block";
+            return false;
+        }
+
+        if (year < currentYear) {
+            expiryError.innerText = "Card expired";
+            expiryError.style.display = "block";
+            return false;
+        }
+
+        if (year === currentYear && month < currentMonth) {
+            expiryError.innerText = "Card expired this year";
+            expiryError.style.display = "block";
+            return false;
+        }
+
+        return true;
+    }
+
+    expMonth.addEventListener('change', validateExpiry);
+    expYear.addEventListener('change', validateExpiry);
+
+    // CVV validation
+    cvv.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '').slice(0, this.maxLength);
+    });
+
+});
+</script>
+
 {% endblock %}
