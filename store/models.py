@@ -30,10 +30,8 @@ class User(AbstractUser):
 class Category(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(unique=True)
-    icon = models.CharField(max_length=10, default='🛒')
-
-    class Meta:
-        verbose_name_plural = 'Categories'
+    icon = models.CharField(max_length=50, blank=True, null=True)
+    image = models.ImageField(upload_to='category_images/', blank=True, null=True)
 
     def __str__(self):
         return self.name

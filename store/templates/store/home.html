@@ -39,7 +39,11 @@
       <div class="col">
         <a href="{% url 'product_list' %}?category={{ category.slug }}"
            class="category-card d-block">
-          <span class="category-icon">{{ category.icon }}</span>
+
+          {% if category.image %}
+            <img src="{{ category.image.url }}" alt="{{ category.name }}" class="category-image">
+          {% endif %}
+
           <small class="fw-600" style="font-size:0.78rem; font-weight:600;">
             {{ category.name }}
           </small>

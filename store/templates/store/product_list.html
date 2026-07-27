@@ -4,6 +4,34 @@
 {% block content %}
 <div class="container py-5">
 
+  <!-- Shop by Category -->
+  <style>
+    .category-card img {
+      transition: transform 0.3s ease;
+    }
+    .category-card:hover img {
+      transform: scale(1.1);
+    }
+  </style>
+
+  <div class="row mb-5">
+    <h4 class="fw-bold mb-3">Shop by Category</h4>
+
+    {% for category in categories %}
+    <div class="col-6 col-md-3 col-lg-2 text-center mb-3">
+      <a href="?category={{ category.slug }}" class="text-decoration-none category-card">
+        {% if category.image %}
+          <img src="{{ category.image.url }}" alt="{{ category.name }}"
+               style="width:80px;height:80px;border-radius:8px;object-fit:cover;">
+        {% else %}
+          <i class="bi bi-cart" style="font-size:2rem;color:#888;"></i>
+        {% endif %}
+        <p class="fw-600 mt-2">{{ category.name }}</p>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
   <!-- Header + Search -->
   <div class="row mb-4">
     <div class="col-12">
