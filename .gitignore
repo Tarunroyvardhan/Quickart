@@ -12,8 +12,12 @@ env/
 
 # Django
 *.sqlite3
-media/
 *.log
+
+# Media: ignore everything except category and product images
+media/*
+!media/category_images/
+!media/products/
 
 # PyCharm
 .idea/
