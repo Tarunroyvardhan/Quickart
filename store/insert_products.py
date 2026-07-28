@@ -64,7 +64,7 @@ PRODUCT_DATA = {
     ],
     "Pet Supplies": [
         ("Dog Food", 8.99, "Dry dog food.", "dog_food.jpg"),
-        ("Cat Litter", 6.99, "Clumping cat litter.", "cat_litter.jpg"),
+        ("Cat Litter", 6.99, "Clumping cat litter.", "cat_litter.jpeg"),
         ("Pet Shampoo", 4.99, "Pet grooming shampoo.", "pet_shampoo.jpg"),
     ],
     "Spices & Masalas": [
