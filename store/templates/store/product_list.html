@@ -3,8 +3,8 @@
 
 {% block content %}
 <div class="container py-5">
+{% if not query and selected_category == "" %}
 
-  {% if not query and not selected_category %}
   <!-- Shop by Category -->
   <style>
     .category-card img {
@@ -43,17 +43,20 @@
           <input type="text" name="query" class="form-control"
                  placeholder="Search products..." value="{{ query }}"/>
         </div>
+
+        <!-- FIXED CATEGORY DROPDOWN -->
         <div class="col-md-3">
-          <select name="category" class="form-select">
-            <option value="">All Categories</option>
-            {% for cat in categories %}
-            <option value="{{ cat.slug }}"
-              {% if selected_category == cat.slug %}selected{% endif %}>
-              {{ cat.icon }} {{ cat.name }}
-            </option>
-            {% endfor %}
+          <select name="category" class="form-select" onchange="this.form.submit()">
+              <option value="">All Categories</option>
+              {% for category in categories %}
+                  <option value="{{ category.slug }}"
+                      {% if selected_category == category.slug %}selected{% endif %}>
+                      {{ category.name }}
+                  </option>
+              {% endfor %}
           </select>
         </div>
+
         <div class="col-md-2">
           <button type="submit" class="btn btn-dark-custom w-100">
             <i class="bi bi-search me-1"></i> Search
@@ -68,7 +71,15 @@
   <p class="text-muted mb-3">
     Showing {{ products.count }} result{{ products.count|pluralize }}
     {% if query %}for "<strong>{{ query }}</strong>"{% endif %}
-    {% if selected_category %}in <strong>{{ selected_category }}</strong>{% endif %}
+    {% if selected_category %}
+        in <strong>
+            {% for category in categories %}
+                {% if category.slug == selected_category %}
+                    {{ category.name }}
+                {% endif %}
+            {% endfor %}
+        </strong>
+    {% endif %}
   </p>
   {% endif %}
 
