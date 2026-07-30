@@ -1,4 +1,4 @@
-# QuickCart
+# QuickCarts
 
 QuickCart is a full-stack grocery and daily essentials shopping application built with Django. It allows users to browse products, manage a shopping cart, save items to a wishlist, place orders, submit product reviews, and manage their account through a responsive web interface.
 
